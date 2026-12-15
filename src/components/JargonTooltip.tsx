@@ -76,7 +76,7 @@ export function JargonTooltip({
           setIsOpen(!isOpen);
         }}
         aria-label={`Definition for ${term || 'term'}`}
-        className="w-4 h-4 rounded-full bg-[#1C1C21] border border-[#26262B] text-[#8A8A93] hover:text-[#F2EFE9] hover:border-[#FC5000] text-[10px] font-mono inline-flex items-center justify-center transition-colors cursor-help leading-none select-none flex-shrink-0"
+        className="w-4 h-4 bg-[#181A1E] border border-[#2A2D34] text-[#9A9CA2] hover:text-[#F2F2F0] hover:border-[#FF4D1C] text-[10px] font-mono inline-flex items-center justify-center transition-colors cursor-help leading-none select-none flex-shrink-0"
       >
         ?
       </button>
@@ -84,14 +84,14 @@ export function JargonTooltip({
       {isOpen && explanation && (
         <span
           role="tooltip"
-          className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 z-50 w-60 max-w-[82vw] p-3 bg-[#131316] border border-[#26262B] text-[#F2EFE9] rounded-[14px] text-[12px] font-sans font-normal leading-relaxed pointer-events-none text-left"
+          className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 z-50 w-60 max-w-[82vw] p-3 bg-[#181A1E] border border-[#2A2D34] text-[#F2F2F0] text-[12px] font-sans font-normal leading-relaxed pointer-events-none text-left"
         >
           {term && (
-            <span className="font-mono-numbers text-[10px] text-[#FC5000] uppercase font-bold block mb-1 tracking-wider">
+            <span className="font-mono-numbers text-[10px] text-[#FF4D1C] uppercase font-bold block mb-1 tracking-wider">
               {term}
             </span>
           )}
-          <span className="text-[#F2EFE9]/90 block">{explanation}</span>
+          <span className="text-[#F2F2F0]/90 block">{explanation}</span>
         </span>
       )}
     </span>
@@ -113,15 +113,15 @@ export function PlainWordsLine({
     <p
       className={`font-sans transition-all duration-200 ${
         simpleView
-          ? 'text-[16px] sm:text-[18px] text-[#F2EFE9] font-medium leading-snug mt-2'
-          : 'text-[13px] sm:text-[14px] text-[#9A8F85] font-normal leading-relaxed mt-1.5'
+          ? 'text-[16px] sm:text-[18px] text-[#F2F2F0] font-medium leading-snug mt-2'
+          : 'text-[13px] sm:text-[14px] text-[#9A9CA2] font-normal leading-relaxed mt-1.5'
       } ${className}`}
     >
       <span
         className={`font-mono-numbers uppercase tracking-wider mr-2 ${
           simpleView
-            ? 'text-[11px] text-[#FC5000] font-bold bg-[#FC5000]/10 px-2 py-0.5 rounded-md'
-            : 'text-[11px] text-[#9A8F85]/80 font-semibold'
+            ? 'text-[11px] text-[#FF4D1C] font-bold bg-[#FF4D1C]/10 px-2 py-0.5'
+            : 'text-[11px] text-[#9A9CA2] font-semibold'
         }`}
       >
         In plain words:

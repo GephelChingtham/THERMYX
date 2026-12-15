@@ -77,12 +77,15 @@ export function TheFixSection({
   return (
     <section
       id="the-fix"
-      className="w-full py-14 sm:py-24 px-4 sm:px-6 max-w-[1400px] mx-auto border-t border-dotted border-[#26262B]"
+      className="w-full py-14 sm:py-24 px-4 sm:px-6 max-w-[1400px] mx-auto border-t border-[#2A2D34]"
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-6">
         <div>
+          <span className="font-mono-numbers text-[11px] uppercase tracking-wider text-[#FF4D1C] block mb-1.5">
+            04 // HARMONIZED BASELINE
+          </span>
           <h2
-            className={`font-headline leading-[0.94] text-[#F2EFE9] uppercase transition-all ${
+            className={`font-headline leading-[0.94] text-[#F2F2F0] uppercase transition-all ${
               simpleView
                 ? 'text-[clamp(28px,4.5vw,48px)]'
                 : 'text-[clamp(36px,6vw,68px)]'
@@ -97,13 +100,13 @@ export function TheFixSection({
         </div>
 
         {/* Mode Toggle */}
-        <div className="flex items-center gap-1 bg-[#131316] p-1 rounded-full border border-dotted border-[#26262B] self-start md:self-auto">
+        <div className="flex items-center gap-1 bg-[#181A1E] p-1 border border-[#2A2D34] self-start md:self-auto">
           <button
             onClick={() => setMode('raw')}
-            className={`min-h-[36px] px-3.5 sm:px-4 py-1.5 rounded-full text-[12px] font-mono-numbers tracking-wider font-semibold transition-all cursor-pointer ${
+            className={`min-h-[36px] px-3.5 sm:px-4 py-1.5 text-[12px] font-mono-numbers tracking-wider font-semibold transition-colors cursor-pointer ${
               mode === 'raw'
-                ? 'bg-[#6E6E78] text-white'
-                : 'text-[#8A8A93] hover:text-[#F2EFE9]'
+                ? 'bg-[#9A9CA2] text-[#0D0E10]'
+                : 'text-[#9A9CA2] hover:text-[#F2F2F0]'
             }`}
           >
             Raw
@@ -111,10 +114,10 @@ export function TheFixSection({
 
           <button
             onClick={() => setMode('fixed')}
-            className={`min-h-[36px] px-3.5 sm:px-4 py-1.5 rounded-full text-[12px] font-mono-numbers tracking-wider font-semibold transition-all cursor-pointer ${
+            className={`min-h-[36px] px-3.5 sm:px-4 py-1.5 text-[12px] font-mono-numbers tracking-wider font-semibold transition-colors cursor-pointer ${
               mode === 'fixed'
-                ? 'bg-[#FC5000] text-white'
-                : 'text-[#8A8A93] hover:text-[#F2EFE9]'
+                ? 'bg-[#FF4D1C] text-white'
+                : 'text-[#9A9CA2] hover:text-[#F2F2F0]'
             }`}
           >
             Fixed
@@ -122,10 +125,10 @@ export function TheFixSection({
 
           <button
             onClick={() => setMode('both')}
-            className={`min-h-[36px] px-3.5 sm:px-4 py-1.5 rounded-full text-[12px] font-mono-numbers tracking-wider font-semibold transition-all cursor-pointer ${
+            className={`min-h-[36px] px-3.5 sm:px-4 py-1.5 text-[12px] font-mono-numbers tracking-wider font-semibold transition-colors cursor-pointer ${
               mode === 'both'
-                ? 'bg-[#FC5000] text-white'
-                : 'text-[#8A8A93] hover:text-[#F2EFE9]'
+                ? 'bg-[#FF4D1C] text-white'
+                : 'text-[#9A9CA2] hover:text-[#F2F2F0]'
             }`}
           >
             Compare Both
@@ -134,22 +137,22 @@ export function TheFixSection({
       </div>
 
       {/* Main Graph Card */}
-      <div className="bg-[#131316] p-4 sm:p-7 rounded-[24px] sm:rounded-[36px] border border-dotted border-[#26262B] relative">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-dotted border-[#26262B] text-[12px] font-mono-numbers">
+      <div className="bg-[#181A1E] p-5 sm:p-7 border border-[#2A2D34] relative">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-[#2A2D34] text-[12px] font-mono-numbers">
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             {(mode === 'raw' || mode === 'both') && (
               <div className="flex items-center gap-2">
-                <span className="w-3.5 h-0.5 bg-[#6E6E78]" />
+                <span className="w-3.5 h-0.5 bg-[#9A9CA2]" />
                 <JargonTooltip term="Raw">
-                  <span className="text-[#8A8A93] font-bold">RAW (UNADJUSTED)</span>
+                  <span className="text-[#9A9CA2] font-bold">RAW (UNADJUSTED)</span>
                 </JargonTooltip>
               </div>
             )}
             {(mode === 'fixed' || mode === 'both') && (
               <div className="flex items-center gap-2">
-                <span className="w-3.5 h-0.5 bg-[#FC5000]" />
+                <span className="w-3.5 h-0.5 bg-[#FF4D1C]" />
                 <JargonTooltip term="Fixed">
-                  <span className="text-[#FC5000] font-bold">FIXED (HARMONIZED)</span>
+                  <span className="text-[#FF4D1C] font-bold">FIXED (HARMONIZED)</span>
                 </JargonTooltip>
               </div>
             )}
@@ -162,10 +165,10 @@ export function TheFixSection({
                 <button
                   key={r.id}
                   onClick={() => onSelectRegion(r.id as RegionId)}
-                  className={`min-h-[32px] px-2.5 py-1 rounded-full text-[11px] uppercase cursor-pointer transition-colors flex-shrink-0 ${
+                  className={`min-h-[32px] px-2.5 py-1 text-[11px] uppercase cursor-pointer transition-colors flex-shrink-0 ${
                     r.id === selectedRegion
-                      ? 'bg-[#FC5000] text-white font-bold'
-                      : 'text-[#8A8A93] hover:text-[#F2EFE9]'
+                      ? 'bg-[#FF4D1C] text-white font-bold'
+                      : 'text-[#9A9CA2] hover:text-[#F2F2F0]'
                   }`}
                 >
                   {r.name}
@@ -189,14 +192,14 @@ export function TheFixSection({
                     y1={y}
                     x2={width - padding.right}
                     y2={y}
-                    stroke="#26262B"
+                    stroke="#2A2D34"
                     strokeWidth="1"
                     strokeDasharray="4 4"
                   />
                   <text
                     x={padding.left - 10}
                     y={y + 4}
-                    fill="#8A8A93"
+                    fill="#9A9CA2"
                     fontSize="13"
                     textAnchor="end"
                     fontFamily="JetBrains Mono, monospace"
@@ -216,15 +219,15 @@ export function TheFixSection({
                     y1={padding.top}
                     x2={p.x}
                     y2={padding.top + innerH}
-                    stroke={p.year === 2012 ? '#FC5000' : '#26262B'}
+                    stroke={p.year === 2012 ? '#FF4D1C' : '#2A2D34'}
                     strokeWidth={p.year === 2012 ? '1.5' : '1'}
                     strokeDasharray={p.year === 2012 ? 'none' : '2 2'}
-                    opacity={p.year === 2012 ? 0.75 : 0.4}
+                    opacity={p.year === 2012 ? 0.75 : 0.5}
                   />
                   <text
                     x={p.x}
                     y={padding.top + innerH + 26}
-                    fill={p.year === 2012 ? '#FC5000' : '#8A8A93'}
+                    fill={p.year === 2012 ? '#FF4D1C' : '#9A9CA2'}
                     fontSize="13"
                     fontWeight={p.year === 2012 ? 'bold' : 'normal'}
                     textAnchor="middle"
@@ -237,14 +240,14 @@ export function TheFixSection({
             })}
 
             {mode === 'both' && (
-              <path d={deltaAreaPath} fill="#FC5000" fillOpacity="0.08" />
+              <path d={deltaAreaPath} fill="#FF4D1C" fillOpacity="0.08" />
             )}
 
             {(mode === 'raw' || mode === 'both') && (
               <path
                 d={rawPath}
                 fill="none"
-                stroke="#6E6E78"
+                stroke="#9A9CA2"
                 strokeWidth={mode === 'raw' ? '3' : '2.2'}
               />
             )}
@@ -253,7 +256,7 @@ export function TheFixSection({
               <path
                 d={fixedPath}
                 fill="none"
-                stroke="#FC5000"
+                stroke="#FF4D1C"
                 strokeWidth={mode === 'fixed' ? '3.5' : '2.8'}
               />
             )}
@@ -264,7 +267,7 @@ export function TheFixSection({
                 y1={padding.top}
                 x2={hoveredItem.x}
                 y2={padding.top + innerH}
-                stroke="#F2EFE9"
+                stroke="#F2F2F0"
                 strokeWidth="1"
                 strokeDasharray="2 2"
                 opacity="0.7"
@@ -290,7 +293,7 @@ export function TheFixSection({
                     cx={p.x}
                     cy={p.yRaw}
                     r={hoveredYearIndex === i ? 6 : 3.5}
-                    fill="#6E6E78"
+                    fill="#9A9CA2"
                   />
                 )}
                 {(mode === 'fixed' || mode === 'both') && (
@@ -298,7 +301,7 @@ export function TheFixSection({
                     cx={p.x}
                     cy={p.yFixed}
                     r={hoveredYearIndex === i ? 6.5 : 4}
-                    fill="#FC5000"
+                    fill="#FF4D1C"
                   />
                 )}
               </g>
@@ -306,9 +309,9 @@ export function TheFixSection({
           </svg>
         </div>
 
-        {/* Year Scrubber Slider for Easy Mobile Inspection */}
+        {/* Year Scrubber Slider */}
         <div className="mt-4 flex items-center gap-3 px-1">
-          <span className="text-[11px] font-mono-numbers text-[#8A8A93]">
+          <span className="text-[11px] font-mono-numbers text-[#9A9CA2]">
             {points[0]?.year}
           </span>
           <input
@@ -318,72 +321,72 @@ export function TheFixSection({
             value={hoveredYearIndex}
             onChange={(e) => setHoveredYearIndex(Number(e.target.value))}
             aria-label="Inspect year on timeline"
-            className="flex-1 accent-[#FC5000] cursor-pointer h-1.5 bg-[#26262B] rounded-lg"
+            className="flex-1 accent-[#FF4D1C] cursor-pointer h-1.5 bg-[#2A2D34]"
           />
-          <span className="text-[11px] font-mono-numbers text-[#8A8A93]">
+          <span className="text-[11px] font-mono-numbers text-[#9A9CA2]">
             {points[points.length - 1]?.year}
           </span>
         </div>
 
         {/* Compact Year Comparison Bento Strip */}
-        <div className="mt-4 pt-4 border-t border-dotted border-[#26262B]">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#0A0A0C] p-3.5 sm:p-4 rounded-[18px] border border-[#26262B]/60">
+        <div className="mt-4 pt-4 border-t border-[#2A2D34]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#0D0E10] p-5 border border-[#2A2D34]">
             <div className="flex flex-col justify-center">
-              <span className="text-[10px] font-mono-numbers uppercase text-[#8A8A93] mb-0.5">
+              <span className="text-[10px] font-mono-numbers uppercase text-[#9A9CA2] mb-0.5">
                 Selected Year
               </span>
               <div className="flex items-center gap-2">
-                <span className="font-mono-numbers text-[22px] sm:text-[24px] font-bold text-[#F2EFE9] leading-none">
+                <span className="font-mono-numbers text-[22px] sm:text-[24px] font-bold text-[#F2F2F0] leading-none">
                   {hoveredItem.year}
                 </span>
-                <span className="text-[10px] font-mono-numbers text-[#3FD0C9] px-2 py-0.5 rounded-full bg-[#3FD0C9]/10 border border-[#3FD0C9]/20">
+                <span className="text-[10px] font-mono-numbers text-[#E5A93C] px-2 py-0.5 bg-[#181A1E] border border-[#2A2D34]">
                   {hoveredItem.sensor}
                 </span>
               </div>
             </div>
 
             <div>
-              <span className="text-[#8A8A93] text-[10px] font-mono-numbers block uppercase mb-0.5">
+              <span className="text-[#9A9CA2] text-[10px] font-mono-numbers block uppercase mb-0.5">
                 <JargonTooltip term="Raw">
                   <span>Raw (Original)</span>
                 </JargonTooltip>
               </span>
-              <span className="font-mono-numbers text-[18px] sm:text-[20px] font-bold text-[#8A8A93] leading-none">
+              <span className="font-mono-numbers text-[18px] sm:text-[20px] font-bold text-[#9A9CA2] leading-none">
                 {hoveredItem.raw.toLocaleString()}
               </span>
-              <span className="block text-[11px] text-[#9A8F85] font-sans mt-0.5">
+              <span className="block text-[11px] text-[#9A9CA2] font-sans mt-0.5">
                 Unadjusted count
               </span>
             </div>
 
             <div>
-              <span className="text-[#FC5000] text-[10px] font-mono-numbers block uppercase mb-0.5">
+              <span className="text-[#FF4D1C] text-[10px] font-mono-numbers block uppercase mb-0.5">
                 <JargonTooltip term="Fixed">
                   <span>Fixed (Fair)</span>
                 </JargonTooltip>
               </span>
-              <span className="font-mono-numbers text-[18px] sm:text-[20px] font-bold text-[#FC5000] leading-none">
+              <span className="font-mono-numbers text-[18px] sm:text-[20px] font-bold text-[#FF4D1C] leading-none">
                 {hoveredItem.fixed.toLocaleString()}
               </span>
-              <span className="block text-[11px] text-[#9A8F85] font-sans mt-0.5">
+              <span className="block text-[11px] text-[#9A9CA2] font-sans mt-0.5">
                 Camera-adjusted
               </span>
             </div>
 
             <div>
-              <span className="text-[#8A8A93] text-[10px] font-mono-numbers block uppercase mb-0.5">
+              <span className="text-[#9A9CA2] text-[10px] font-mono-numbers block uppercase mb-0.5">
                 <JargonTooltip term="Delta">
                   <span>Delta (Difference)</span>
                 </JargonTooltip>
               </span>
-              <span className="font-mono-numbers text-[18px] sm:text-[20px] font-bold text-[#F2EFE9] leading-none">
+              <span className="font-mono-numbers text-[18px] sm:text-[20px] font-bold text-[#F2F2F0] leading-none">
                 {delta > 0
                   ? `-${delta.toLocaleString()}`
                   : delta === 0
                   ? '0'
                   : `+${Math.abs(delta).toLocaleString()}`}
               </span>
-              <span className="block text-[11px] text-[#9A8F85] font-sans mt-0.5">
+              <span className="block text-[11px] text-[#9A9CA2] font-sans mt-0.5">
                 Camera spike removed
               </span>
             </div>

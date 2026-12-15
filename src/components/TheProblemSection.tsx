@@ -60,12 +60,15 @@ export function TheProblemSection({
   return (
     <section
       id="the-problem"
-      className="w-full py-14 sm:py-24 px-4 sm:px-6 max-w-[1400px] mx-auto border-t border-dotted border-[#26262B]"
+      className="w-full py-14 sm:py-24 px-4 sm:px-6 max-w-[1400px] mx-auto border-t border-[#2A2D34]"
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
+          <span className="font-mono-numbers text-[11px] uppercase tracking-wider text-[#FF4D1C] block mb-1.5">
+            03 // SENSOR ARTIFACT
+          </span>
           <h2
-            className={`font-headline leading-[0.94] text-[#F2EFE9] uppercase transition-all ${
+            className={`font-headline leading-[0.94] text-[#F2F2F0] uppercase transition-all ${
               simpleView
                 ? 'text-[clamp(28px,4.5vw,48px)]'
                 : 'text-[clamp(36px,6vw,68px)]'
@@ -79,8 +82,8 @@ export function TheProblemSection({
           />
         </div>
 
-        {/* Region Switcher (horizontally scrollable on mobile) */}
-        <div className="flex items-center gap-1 bg-[#131316] p-1 rounded-full border border-dotted border-[#26262B] overflow-x-auto no-scrollbar max-w-full">
+        {/* Region Switcher */}
+        <div className="flex items-center gap-1 bg-[#181A1E] p-1 border border-[#2A2D34] overflow-x-auto no-scrollbar max-w-full">
           {regionsData.regions
             .filter((r: any) => r.isReady)
             .map((r: any) => (
@@ -90,10 +93,10 @@ export function TheProblemSection({
                   onSelectRegion(r.id as RegionId);
                   setHoveredPoint(null);
                 }}
-                className={`min-h-[34px] px-3 py-1 rounded-full text-[11px] font-mono-numbers uppercase transition-all cursor-pointer flex-shrink-0 ${
+                className={`min-h-[34px] px-3 py-1 text-[11px] font-mono-numbers uppercase transition-colors cursor-pointer flex-shrink-0 ${
                   r.id === selectedRegion
-                    ? 'bg-[#FC5000] text-white font-bold'
-                    : 'text-[#8A8A93] hover:text-[#F2EFE9]'
+                    ? 'bg-[#FF4D1C] text-white font-bold'
+                    : 'text-[#9A9CA2] hover:text-[#F2F2F0]'
                 }`}
               >
                 {r.name}
@@ -102,20 +105,20 @@ export function TheProblemSection({
         </div>
       </div>
 
-      <div className="text-[14px] sm:text-[15px] font-sans text-[#8A8A93] mb-6 flex items-center gap-1.5 flex-wrap">
+      <div className="text-[14px] sm:text-[15px] font-sans text-[#9A9CA2] mb-6 flex items-center gap-1.5 flex-wrap">
         <span>
           <JargonTooltip term="Raw">
-            <span className="text-[#F2EFE9]">Raw</span>
+            <span className="text-[#F2F2F0]">Raw</span>
           </JargonTooltip>{' '}
-          fire counts in <strong className="text-[#F2EFE9]">{regionBlock.regionName}</strong> spiked in {trendData.jumpYear}—an{' '}
+          fire counts in <strong className="text-[#F2F2F0]">{regionBlock.regionName}</strong> spiked in {trendData.jumpYear}—an{' '}
           <JargonTooltip term="2012 artifact jump">
-            <span className="text-[#F2EFE9]">2012 artifact jump</span>
+            <span className="text-[#F2F2F0]">2012 artifact jump</span>
           </JargonTooltip>{' '}
           from adding the sharper camera.
         </span>
       </div>
 
-      <div className="bg-[#131316] p-4 sm:p-7 rounded-[24px] sm:rounded-[36px] border border-dotted border-[#26262B] relative">
+      <div className="bg-[#181A1E] p-5 sm:p-7 border border-[#2A2D34] relative">
         <div className="w-full">
           <svg
             viewBox={`0 0 ${width} ${height}`}
@@ -131,14 +134,14 @@ export function TheProblemSection({
                     y1={y}
                     x2={width - padding.right}
                     y2={y}
-                    stroke="#26262B"
+                    stroke="#2A2D34"
                     strokeWidth="1"
                     strokeDasharray="4 4"
                   />
                   <text
                     x={padding.left - 10}
                     y={y + 4}
-                    fill="#8A8A93"
+                    fill="#9A9CA2"
                     fontSize="13"
                     textAnchor="end"
                     fontFamily="JetBrains Mono, monospace"
@@ -158,15 +161,15 @@ export function TheProblemSection({
                     y1={padding.top}
                     x2={p.x}
                     y2={padding.top + innerH}
-                    stroke={p.year === 2012 ? '#FC5000' : '#26262B'}
+                    stroke={p.year === 2012 ? '#FF4D1C' : '#2A2D34'}
                     strokeWidth={p.year === 2012 ? '1.5' : '1'}
                     strokeDasharray={p.year === 2012 ? 'none' : '2 2'}
-                    opacity={p.year === 2012 ? 0.75 : 0.4}
+                    opacity={p.year === 2012 ? 0.75 : 0.5}
                   />
                   <text
                     x={p.x}
                     y={padding.top + innerH + 26}
-                    fill={p.year === 2012 ? '#FC5000' : '#8A8A93'}
+                    fill={p.year === 2012 ? '#FF4D1C' : '#9A9CA2'}
                     fontSize="13"
                     fontWeight={p.year === 2012 ? 'bold' : 'normal'}
                     textAnchor="middle"
@@ -178,7 +181,7 @@ export function TheProblemSection({
               );
             })}
 
-            <path d={pathD} fill="none" stroke="#6E6E78" strokeWidth="3" />
+            <path d={pathD} fill="none" stroke="#9A9CA2" strokeWidth="2.5" />
 
             {jumpPoint && (
               <g>
@@ -187,11 +190,11 @@ export function TheProblemSection({
                   cy={jumpPoint.y}
                   r="18"
                   fill="none"
-                  stroke="#FC5000"
+                  stroke="#FF4D1C"
                   strokeWidth="2"
                   strokeDasharray="4 3"
                 />
-                <circle cx={jumpPoint.x} cy={jumpPoint.y} r="6.5" fill="#FC5000" />
+                <circle cx={jumpPoint.x} cy={jumpPoint.y} r="6.5" fill="#FF4D1C" />
 
                 <g
                   transform={`translate(${Math.min(
@@ -202,15 +205,15 @@ export function TheProblemSection({
                   <rect
                     width="230"
                     height="44"
-                    rx="10"
-                    fill="#0A0A0C"
-                    stroke="#FC5000"
+                    rx="0"
+                    fill="#0D0E10"
+                    stroke="#FF4D1C"
                     strokeWidth="1.5"
                   />
                   <text
                     x="115"
                     y="19"
-                    fill="#FC5000"
+                    fill="#FF4D1C"
                     fontSize="12"
                     fontWeight="bold"
                     textAnchor="middle"
@@ -221,10 +224,10 @@ export function TheProblemSection({
                   <text
                     x="115"
                     y="34"
-                    fill="#9A8F85"
+                    fill="#9A9CA2"
                     fontSize="11"
                     textAnchor="middle"
-                    fontFamily="DM Sans, sans-serif"
+                    fontFamily="Inter, sans-serif"
                   >
                     VIIRS (375m) joined MODIS (1km)
                   </text>
@@ -248,10 +251,10 @@ export function TheProblemSection({
                     r={p.year === 2012 || isSelected ? 6.5 : 4}
                     fill={
                       p.year === 2012
-                        ? '#FC5000'
+                        ? '#FF4D1C'
                         : isSelected
-                        ? '#F2EFE9'
-                        : '#6E6E78'
+                        ? '#F2F2F0'
+                        : '#9A9CA2'
                     }
                   />
                 </g>
@@ -260,23 +263,23 @@ export function TheProblemSection({
           </svg>
         </div>
 
-        <div className="mt-4 pt-4 border-t border-dotted border-[#26262B] flex flex-wrap items-center justify-between gap-3 text-[12px] sm:text-[13px] font-mono-numbers">
+        <div className="mt-4 pt-4 border-t border-[#2A2D34] flex flex-wrap items-center justify-between gap-3 text-[12px] sm:text-[13px] font-mono-numbers">
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <span className="text-[#F2EFE9] font-bold px-2.5 py-0.5 rounded-md bg-[#0A0A0C] border border-[#26262B]">
+            <span className="text-[#F2F2F0] font-bold px-2.5 py-0.5 bg-[#0D0E10] border border-[#2A2D34]">
               {activePoint.year}
             </span>
-            <span className="text-[#FC5000] font-bold text-[15px]">
+            <span className="text-[#FF4D1C] font-bold text-[15px]">
               {activePoint.raw.toLocaleString()}
             </span>
-            <span className="text-[#8A8A93] flex items-center gap-1.5 flex-wrap">
+            <span className="text-[#9A9CA2] flex items-center gap-1.5 flex-wrap">
               <JargonTooltip term="Raw">
                 <span>raw detections</span>
               </JargonTooltip>
-              <span className="text-[#9A8F85]">({activePoint.sensor})</span>
+              <span className="text-[#9A9CA2]">({activePoint.sensor})</span>
             </span>
           </div>
 
-          <div className="text-[11px] sm:text-[12px] text-[#9A8F85] font-sans">
+          <div className="text-[11px] sm:text-[12px] text-[#9A9CA2] font-sans">
             Tap or hover any year dot to inspect
           </div>
         </div>

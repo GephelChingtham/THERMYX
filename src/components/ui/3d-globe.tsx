@@ -15,9 +15,18 @@ export interface GlobeMarker {
   src?: string;
   label?: string;
   size?: number;
-  sensorType?: 'MODIS' | 'VIIRS' | 'GROUND';
+  sensorType?: 'MODIS' | 'VIIRS' | 'GROUND' | 'TSUNAMI_ALERT' | 'CHECKPOINT';
   color?: string;
   isGlowing?: boolean;
+}
+
+export interface GlobeArc {
+  startLat: number;
+  startLng: number;
+  endLat: number;
+  endLng: number;
+  color?: string;
+  label?: string;
 }
 
 export interface Globe3DConfig {
@@ -68,6 +77,8 @@ export interface Globe3DConfig {
 interface Globe3DProps {
   /** Array of markers to display on the globe */
   markers?: GlobeMarker[];
+  /** Array of curved propagation arcs to display on the globe */
+  arcs?: GlobeArc[];
   /** Globe configuration */
   config?: Globe3DConfig;
   /** Additional CSS classes */
@@ -78,6 +89,8 @@ interface Globe3DProps {
   onMarkerClick?: (marker: GlobeMarker) => void;
   /** Callback when a marker is hovered */
   onMarkerHover?: (marker: GlobeMarker | null) => void;
+  /** Callback when any point on the globe surface is clicked */
+  onGlobeClick?: (coords: { lat: number; lng: number }) => void;
 }
 
 // ============================================================================
@@ -205,9 +218,18 @@ function Marker({
   }, [marker, onClick]);
 
   const isModis = marker.sensorType === 'MODIS';
-  // Tiny halftone dots: Big dot = MODIS (1 km), Small dot = VIIRS (375 m)
-  const dotRadius = isModis ? 0.018 : 0.010;
-  const dotColor = marker.color || (isModis ? '#FC5000' : '#FFB020');
+  const isTsunamiAlert = marker.sensorType === 'TSUNAMI_ALERT';
+  const isCheckpoint = marker.sensorType === 'CHECKPOINT';
+  const dotRadius = marker.size ?? (isTsunamiAlert ? 0.024 : isModis ? 0.018 : isCheckpoint ? 0.012 : 0.010);
+  const dotColor =
+    marker.color ||
+    (isTsunamiAlert
+      ? '#FF4D1C'
+      : isCheckpoint
+      ? '#3FD0C9'
+      : isModis
+      ? '#FC5000'
+      : '#FFB020');
 
   return (
     <group ref={groupRef} visible={isVisible}>
@@ -230,11 +252,11 @@ function Marker({
           position={surfacePosition}
           quaternion={surfaceQuaternion}
         >
-          <ringGeometry args={[0.013, 0.0155, 32]} />
+          <ringGeometry args={[isTsunamiAlert ? 0.022 : 0.013, isTsunamiAlert ? 0.028 : 0.0155, 32]} />
           <meshBasicMaterial
-            color="#FC5000"
+            color={dotColor}
             transparent
-            opacity={0.28}
+            opacity={0.35}
             side={THREE.DoubleSide}
           />
         </mesh>
@@ -244,23 +266,80 @@ function Marker({
 }
 
 // ============================================================================
-// Rotating Globe with Markers
+// Wave Propagation Arc Component
+// ============================================================================
+
+function PropagationArc({ arc, radius }: { arc: GlobeArc; radius: number }) {
+  const geometry = useMemo(() => {
+    const startVec = latLngToVector3(arc.startLat, arc.startLng, 1).normalize();
+    const endVec = latLngToVector3(arc.endLat, arc.endLng, 1).normalize();
+    const angle = startVec.angleTo(endVec);
+    const maxLift = Math.min(0.28, 0.04 + (angle / Math.PI) * 0.24);
+    const segments = 40;
+    const points: THREE.Vector3[] = [];
+
+    for (let i = 0; i <= segments; i++) {
+      const t = i / segments;
+      let dir: THREE.Vector3;
+      if (angle < 0.001) {
+        dir = startVec.clone();
+      } else {
+        const sinAngle = Math.sin(angle);
+        const w1 = Math.sin((1 - t) * angle) / sinAngle;
+        const w2 = Math.sin(t * angle) / sinAngle;
+        dir = new THREE.Vector3()
+          .addScaledVector(startVec, w1)
+          .addScaledVector(endVec, w2)
+          .normalize();
+      }
+      const r = radius * (1.006 + Math.sin(Math.PI * t) * maxLift);
+      points.push(dir.multiplyScalar(r));
+    }
+
+    const curve = new THREE.CatmullRomCurve3(points);
+    return new THREE.TubeGeometry(curve, segments, 0.007, 6, false);
+  }, [arc.startLat, arc.startLng, arc.endLat, arc.endLng, radius]);
+
+  React.useEffect(() => {
+    return () => {
+      geometry.dispose();
+    };
+  }, [geometry]);
+
+  return (
+    <mesh geometry={geometry}>
+      <meshBasicMaterial
+        color={arc.color || '#E5A93C'}
+        transparent
+        opacity={0.85}
+      />
+    </mesh>
+  );
+}
+
+// ============================================================================
+// Rotating Globe with Markers & Arcs
 // ============================================================================
 
 interface RotatingGlobeProps {
   config: Required<Globe3DConfig>;
   markers: GlobeMarker[];
+  arcs: GlobeArc[];
   onMarkerClick?: (marker: GlobeMarker) => void;
   onMarkerHover?: (marker: GlobeMarker | null) => void;
+  onGlobeClick?: (coords: { lat: number; lng: number }) => void;
 }
 
 function RotatingGlobe({
   config,
   markers,
+  arcs,
   onMarkerClick,
   onMarkerHover,
+  onGlobeClick,
 }: RotatingGlobeProps) {
   const groupRef = useRef<THREE.Group>(null);
+  const pointerDownPosRef = useRef<{ x: number; y: number } | null>(null);
 
   // Load Earth textures
   const [earthTexture, bumpTexture] = useTexture([
@@ -288,10 +367,46 @@ function RotatingGlobe({
     return new THREE.SphereGeometry(config.radius * 1.002, 32, 16);
   }, [config.radius]);
 
+  const handleSurfacePointerDown = useCallback((e: any) => {
+    pointerDownPosRef.current = { x: e.clientX, y: e.clientY };
+  }, []);
+
+  const handleSurfaceClick = useCallback(
+    (e: any) => {
+      if (!onGlobeClick || !pointerDownPosRef.current) return;
+      const dx = e.clientX - pointerDownPosRef.current.x;
+      const dy = e.clientY - pointerDownPosRef.current.y;
+      pointerDownPosRef.current = null;
+      if (Math.hypot(dx, dy) > 6) return;
+      e.stopPropagation();
+
+      const localPoint = groupRef.current
+        ? groupRef.current.worldToLocal(e.point.clone())
+        : e.point.clone();
+      const unit = localPoint.normalize();
+      const lat =
+        90 - Math.acos(THREE.MathUtils.clamp(unit.y, -1, 1)) * (180 / Math.PI);
+      const theta = Math.atan2(unit.z, -unit.x);
+      let lng = (theta * 180) / Math.PI - 180;
+      if (lng < -180) lng += 360;
+      if (lng > 180) lng -= 360;
+
+      onGlobeClick({
+        lat: Math.round(lat * 100) / 100,
+        lng: Math.round(lng * 100) / 100,
+      });
+    },
+    [onGlobeClick]
+  );
+
   return (
     <group ref={groupRef}>
       {/* Main globe mesh with Earth texture */}
-      <mesh geometry={geometry}>
+      <mesh
+        geometry={geometry}
+        onPointerDown={handleSurfacePointerDown}
+        onClick={handleSurfaceClick}
+      >
         <meshStandardMaterial
           map={earthTexture}
           bumpMap={bumpTexture}
@@ -312,6 +427,15 @@ function RotatingGlobe({
           />
         </mesh>
       )}
+
+      {/* Wave Propagation Arcs - rotated synchronously with globe */}
+      {arcs.map((arc, index) => (
+        <PropagationArc
+          key={`arc-${index}-${arc.startLat}-${arc.startLng}-${arc.endLat}-${arc.endLng}`}
+          arc={arc}
+          radius={config.radius}
+        />
+      ))}
 
       {/* Markers - rotated synchronously with globe */}
       {markers.map((marker, index) => (
@@ -389,20 +513,24 @@ function Atmosphere({ radius, color, intensity, blur }: AtmosphereProps) {
 
 interface SceneProps {
   markers: GlobeMarker[];
+  arcs: GlobeArc[];
   config: Required<Globe3DConfig>;
   controlsRef: React.RefObject<any>;
   targetDistanceRef: React.MutableRefObject<number | null>;
   onMarkerClick?: (marker: GlobeMarker) => void;
   onMarkerHover?: (marker: GlobeMarker | null) => void;
+  onGlobeClick?: (coords: { lat: number; lng: number }) => void;
 }
 
 function Scene({
   markers,
+  arcs,
   config,
   controlsRef,
   targetDistanceRef,
   onMarkerClick,
   onMarkerHover,
+  onGlobeClick,
 }: SceneProps) {
   const { camera } = useThree();
 
@@ -452,12 +580,14 @@ function Scene({
         color="#88ccff"
       />
 
-      {/* Rotating Globe with Native Halftone Markers */}
+      {/* Rotating Globe with Native Halftone Markers & Arcs */}
       <RotatingGlobe
         config={config}
         markers={markers}
+        arcs={arcs}
         onMarkerClick={onMarkerClick}
         onMarkerHover={onMarkerHover}
+        onGlobeClick={onGlobeClick}
       />
 
       {/* Atmosphere */}
@@ -518,11 +648,13 @@ const defaultConfig: Required<Globe3DConfig> = {
 
 export function Globe3D({
   markers = [],
+  arcs = [],
   config = {},
   className,
   showZoomControls = true,
   onMarkerClick,
   onMarkerHover,
+  onGlobeClick,
 }: Globe3DProps) {
   const mergedConfig = useMemo(
     () => ({ ...defaultConfig, ...config }),
@@ -581,11 +713,13 @@ export function Globe3D({
         <Suspense fallback={null}>
           <Scene
             markers={markers}
+            arcs={arcs}
             config={mergedConfig}
             controlsRef={controlsRef}
             targetDistanceRef={targetDistanceRef}
             onMarkerClick={onMarkerClick}
             onMarkerHover={onMarkerHover}
+            onGlobeClick={onGlobeClick}
           />
         </Suspense>
       </Canvas>
@@ -593,7 +727,7 @@ export function Globe3D({
       {/* Zoom controls: + to zoom in, - to zoom out */}
       {showZoomControls && mergedConfig.enableZoom && (
         <div
-          className="absolute top-4 right-4 z-20 flex flex-col items-center bg-[#131316]/90 backdrop-blur-md px-1 py-1 rounded-full border border-dotted border-[#26262B]"
+          className="absolute top-4 right-4 z-20 flex flex-col items-center bg-[#181A1E] p-1 border border-[#2A2D34]"
           aria-label="Globe zoom controls"
         >
           <button
@@ -601,17 +735,17 @@ export function Globe3D({
             onClick={handleZoomIn}
             title="Zoom in"
             aria-label="Zoom in"
-            className="w-7 h-7 rounded-full flex items-center justify-center text-[#F2EFE9] hover:text-[#FC5000] hover:bg-[#1E1E24] text-[16px] font-mono leading-none transition-colors cursor-pointer"
+            className="w-7 h-7 flex items-center justify-center text-[#F2F2F0] hover:text-[#FF4D1C] hover:bg-[#0D0E10] text-[16px] font-mono leading-none transition-colors cursor-pointer"
           >
             +
           </button>
-          <div className="w-3 h-px bg-[#26262B] my-0.5" />
+          <div className="w-4 h-px bg-[#2A2D34] my-0.5" />
           <button
             type="button"
             onClick={handleZoomOut}
             title="Zoom out"
             aria-label="Zoom out"
-            className="w-7 h-7 rounded-full flex items-center justify-center text-[#F2EFE9] hover:text-[#FC5000] hover:bg-[#1E1E24] text-[16px] font-mono leading-none transition-colors cursor-pointer"
+            className="w-7 h-7 flex items-center justify-center text-[#F2F2F0] hover:text-[#FF4D1C] hover:bg-[#0D0E10] text-[16px] font-mono leading-none transition-colors cursor-pointer"
           >
             −
           </button>

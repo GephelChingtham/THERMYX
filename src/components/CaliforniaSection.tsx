@@ -83,13 +83,13 @@ export function CaliforniaSection({
   };
 
   const getCellColor = (count: number) => {
-    if (count === 0) return '#1A1A1E';
-    if (count < 20) return '#4A1508';
-    if (count < 80) return '#8A2410';
-    if (count < 250) return '#B31B00';
-    if (count < 600) return '#FC5000';
-    if (count < 1200) return '#FFB020';
-    return '#FFF3C4';
+    if (count === 0) return '#181A1E';
+    if (count < 20) return '#4A180D';
+    if (count < 80) return '#8A2A14';
+    if (count < 250) return '#B3240B';
+    if (count < 600) return '#FF4D1C';
+    if (count < 1200) return '#E5A93C';
+    return '#F2F2F0';
   };
 
   const isFireDay = (dateStr: string) => {
@@ -105,12 +105,15 @@ export function CaliforniaSection({
   return (
     <section
       id="california"
-      className="w-full py-14 sm:py-24 px-4 sm:px-6 max-w-[1400px] mx-auto border-t border-dotted border-[#26262B]"
+      className="w-full py-14 sm:py-24 px-4 sm:px-6 max-w-[1400px] mx-auto border-t border-[#2A2D34]"
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
+          <span className="font-mono-numbers text-[11px] uppercase tracking-wider text-[#FF4D1C] block mb-1.5">
+            05 // DAILY FIRE ARCHIVE
+          </span>
           <h2
-            className={`font-headline leading-[0.94] text-[#F2EFE9] uppercase transition-all ${
+            className={`font-headline leading-[0.94] text-[#F2F2F0] uppercase transition-all ${
               simpleView
                 ? 'text-[clamp(28px,4.5vw,48px)]'
                 : 'text-[clamp(36px,6vw,68px)]'
@@ -125,17 +128,17 @@ export function CaliforniaSection({
         </div>
 
         {/* Region Switcher */}
-        <div className="flex items-center gap-1 bg-[#131316] p-1 rounded-full border border-dotted border-[#26262B] overflow-x-auto no-scrollbar max-w-full">
+        <div className="flex items-center gap-1 bg-[#181A1E] p-1 border border-[#2A2D34] overflow-x-auto no-scrollbar max-w-full">
           {regionsData.regions
             .filter((r: any) => r.isReady)
             .map((r: any) => (
               <button
                 key={r.id}
                 onClick={() => onSelectRegion(r.id as RegionId)}
-                className={`min-h-[34px] px-3 py-1 rounded-full text-[11px] font-mono-numbers uppercase transition-all cursor-pointer flex-shrink-0 ${
+                className={`min-h-[34px] px-3 py-1 text-[11px] font-mono-numbers uppercase transition-colors cursor-pointer flex-shrink-0 ${
                   r.id === selectedRegion
-                    ? 'bg-[#FC5000] text-white font-bold'
-                    : 'text-[#8A8A93] hover:text-[#F2EFE9]'
+                    ? 'bg-[#FF4D1C] text-white font-bold'
+                    : 'text-[#9A9CA2] hover:text-[#F2F2F0]'
                 }`}
               >
                 {r.name}
@@ -144,36 +147,36 @@ export function CaliforniaSection({
         </div>
       </div>
 
-      <p className="text-[14px] sm:text-[15px] font-sans text-[#8A8A93] mb-6">
+      <p className="text-[14px] sm:text-[15px] font-sans text-[#9A9CA2] mb-6">
         {regionCal.endYear - regionCal.startYear + 1} years of daily satellite fire{' '}
         <JargonTooltip term="Detection">
-          <span className="text-[#F2EFE9]">detections</span>
+          <span className="text-[#F2F2F0]">detections</span>
         </JargonTooltip>{' '}
         ({regionCal.startYear}–{regionCal.endYear}). Each square below is one day of the year.
       </p>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Daily Heatmap Calendar */}
-        <div className="lg:col-span-7 bg-[#131316] p-4 sm:p-7 rounded-[24px] sm:rounded-[32px] border border-dotted border-[#26262B]">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-dotted border-[#26262B]">
+        <div className="lg:col-span-7 bg-[#181A1E] p-5 sm:p-7 border border-[#2A2D34]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-[#2A2D34]">
             <div className="flex items-center gap-2.5">
-              <span className="font-mono-numbers text-[24px] sm:text-[28px] font-bold text-[#F2EFE9] leading-none">
+              <span className="font-mono-numbers text-[24px] sm:text-[28px] font-bold text-[#F2F2F0] leading-none">
                 {selectedYear}
               </span>
-              <span className="text-[10px] sm:text-[11px] font-mono-numbers text-[#3FD0C9] px-2.5 py-0.5 rounded-full bg-[#3FD0C9]/10 border border-[#3FD0C9]/20 uppercase">
+              <span className="text-[10px] sm:text-[11px] font-mono-numbers text-[#E5A93C] px-2.5 py-0.5 bg-[#0D0E10] border border-[#2A2D34] uppercase">
                 {currentYearData.sensor}
               </span>
             </div>
 
-            <div className="flex items-center gap-1 bg-[#0A0A0C] p-1 rounded-full border border-[#26262B] text-[11px] font-mono-numbers overflow-x-auto no-scrollbar max-w-full">
+            <div className="flex items-center gap-1 bg-[#0D0E10] p-1 border border-[#2A2D34] text-[11px] font-mono-numbers overflow-x-auto no-scrollbar max-w-full">
               {[2003, 2007, 2012, 2015, 2018, 2020, 2021, 2024].map((yr) => (
                 <button
                   key={yr}
                   onClick={() => setSelectedYear(yr)}
-                  className={`min-h-[28px] px-2.5 py-0.5 rounded-full transition-colors cursor-pointer flex-shrink-0 ${
+                  className={`min-h-[28px] px-2.5 py-0.5 transition-colors cursor-pointer flex-shrink-0 ${
                     selectedYear === yr
-                      ? 'bg-[#FC5000] text-white font-bold'
-                      : 'text-[#8A8A93] hover:text-[#F2EFE9]'
+                      ? 'bg-[#FF4D1C] text-white font-bold'
+                      : 'text-[#9A9CA2] hover:text-[#F2F2F0]'
                   }`}
                 >
                   {yr}
@@ -184,7 +187,7 @@ export function CaliforniaSection({
 
           {/* Year Range Slider */}
           <div className="mb-5 flex items-center gap-3">
-            <span className="text-[11px] font-mono-numbers text-[#8A8A93]">
+            <span className="text-[11px] font-mono-numbers text-[#9A9CA2]">
               {regionCal.startYear}
             </span>
             <input
@@ -194,16 +197,16 @@ export function CaliforniaSection({
               value={selectedYear}
               onChange={(e) => setSelectedYear(Number(e.target.value))}
               aria-label="Select archive year"
-              className="flex-1 accent-[#FC5000] cursor-pointer h-1.5 bg-[#26262B] rounded-lg"
+              className="flex-1 accent-[#FF4D1C] cursor-pointer h-1.5 bg-[#2A2D34]"
             />
-            <span className="text-[11px] font-mono-numbers text-[#8A8A93]">
+            <span className="text-[11px] font-mono-numbers text-[#9A9CA2]">
               {regionCal.endYear}
             </span>
           </div>
 
           {/* 365-Day Grid */}
           <div className="w-full mb-5">
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(11px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(13px,1fr))] gap-1 sm:gap-1.5 p-3 bg-[#0A0A0C] rounded-[18px] border border-[#26262B]/60">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(11px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(13px,1fr))] gap-1 sm:gap-1.5 p-4 bg-[#0D0E10] border border-[#2A2D34]">
               {currentYearData.days.map((day: any) => {
                 const isSelectedFireActive = isFireDay(day.date);
                 return (
@@ -211,10 +214,10 @@ export function CaliforniaSection({
                     key={day.dayOfYear}
                     onMouseEnter={() => setHoveredDay(day)}
                     onClick={() => setHoveredDay(day)}
-                    className="aspect-square rounded-[2px] transition-transform hover:scale-125 cursor-pointer"
+                    className="aspect-square transition-transform hover:scale-125 cursor-pointer"
                     style={{
                       backgroundColor: getCellColor(day.count),
-                      outline: isSelectedFireActive ? '1.5px solid #FC5000' : 'none',
+                      outline: isSelectedFireActive ? '1.5px solid #FF4D1C' : 'none',
                     }}
                     title={`${day.date}: ${day.count.toLocaleString()} detections`}
                   />
@@ -224,22 +227,22 @@ export function CaliforniaSection({
           </div>
 
           {/* Legend & Daily Readout */}
-          <div className="pt-3.5 border-t border-dotted border-[#26262B] flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono-numbers text-[#8A8A93]">
+          <div className="pt-3.5 border-t border-[#2A2D34] flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono-numbers text-[#9A9CA2]">
             <div className="flex items-center gap-1.5">
               <span>Quiet</span>
-              <span className="w-2.5 h-2.5 rounded-[2px] bg-[#1A1A1E] inline-block" />
-              <span className="w-2.5 h-2.5 rounded-[2px] bg-[#8A2410] inline-block" />
-              <span className="w-2.5 h-2.5 rounded-[2px] bg-[#B31B00] inline-block" />
-              <span className="w-2.5 h-2.5 rounded-[2px] bg-[#FC5000] inline-block" />
-              <span className="w-2.5 h-2.5 rounded-[2px] bg-[#FFF3C4] inline-block" />
+              <span className="w-2.5 h-2.5 bg-[#181A1E] border border-[#2A2D34] inline-block" />
+              <span className="w-2.5 h-2.5 bg-[#8A2A14] inline-block" />
+              <span className="w-2.5 h-2.5 bg-[#B3240B] inline-block" />
+              <span className="w-2.5 h-2.5 bg-[#FF4D1C] inline-block" />
+              <span className="w-2.5 h-2.5 bg-[#F2F2F0] inline-block" />
               <span>Intense</span>
             </div>
 
-            <div className="text-[#F2EFE9]">
+            <div className="text-[#F2F2F0]">
               {hoveredDay ? (
                 <span>
                   {hoveredDay.date}:{' '}
-                  <strong className="text-[#FC5000]">
+                  <strong className="text-[#FF4D1C]">
                     {hoveredDay.count.toLocaleString()}
                   </strong>{' '}
                   detections
@@ -247,7 +250,7 @@ export function CaliforniaSection({
               ) : (
                 <span>
                   {selectedYear} total:{' '}
-                  <strong className="text-[#F2EFE9]">
+                  <strong className="text-[#F2F2F0]">
                     {currentYearData.annualCount.toLocaleString()}
                   </strong>{' '}
                   detections
@@ -258,74 +261,71 @@ export function CaliforniaSection({
         </div>
 
         {/* Right Column: Compact Bento Fire Inspector + Fire Selector */}
-        <div className="lg:col-span-5 flex flex-col gap-4">
-          {/* Selected Fire Bento Card */}
+        <div className="lg:col-span-5 flex flex-col gap-5">
           {selectedFire && parsedSelected && (
-            <div className="bg-[#131316] p-4 sm:p-5 rounded-[24px] border border-[#26262B]">
-              <div className="flex items-start justify-between gap-3 pb-3 mb-3 border-b border-dotted border-[#26262B]">
+            <div className="bg-[#181A1E] p-5 border border-[#2A2D34]">
+              <div className="flex items-start justify-between gap-3 pb-3 mb-3 border-b border-[#2A2D34]">
                 <div>
-                  <span className="text-[10px] font-mono-numbers uppercase text-[#FC5000] tracking-wider block mb-0.5">
+                  <span className="text-[10px] font-mono-numbers uppercase text-[#FF4D1C] tracking-wider block mb-0.5">
                     Selected Fire Event · {selectedFire.year}
                   </span>
-                  <h3 className="font-headline text-[22px] sm:text-[26px] text-[#F2EFE9] uppercase leading-tight">
+                  <h3 className="font-headline text-[22px] sm:text-[26px] text-[#F2F2F0] uppercase leading-tight">
                     {parsedSelected.title}
                   </h3>
                   {parsedSelected.isCodeName && (
-                    <p className="text-[11px] font-sans text-[#9A8F85] mt-0.5">
+                    <p className="text-[11px] font-sans text-[#9A9CA2] mt-0.5">
                       Code = Region + Year + Fire number tracked by satellite
                     </p>
                   )}
                 </div>
-                <span className="font-mono-numbers text-[11px] px-2.5 py-1 rounded-full bg-[#0A0A0C] border border-[#26262B] text-[#8A8A93] uppercase flex-shrink-0">
+                <span className="font-mono-numbers text-[11px] px-2.5 py-1 bg-[#0D0E10] border border-[#2A2D34] text-[#9A9CA2] uppercase flex-shrink-0">
                   ID: {selectedFire.id.toUpperCase()}
                 </span>
               </div>
 
-              {/* Compact 2x2 Bento Grid for Fire Details */}
               <div className="grid grid-cols-2 gap-2.5 mb-3 font-mono-numbers text-[12px]">
-                <div className="p-2.5 bg-[#0A0A0C] rounded-[12px] border border-[#26262B]/60">
-                  <span className="text-[10px] text-[#8A8A93] uppercase block mb-0.5">
+                <div className="p-3 bg-[#0D0E10] border border-[#2A2D34]">
+                  <span className="text-[10px] text-[#9A9CA2] uppercase block mb-0.5">
                     First Spotted
                   </span>
-                  <span className="text-[#F2EFE9] font-medium">
+                  <span className="text-[#F2F2F0] font-medium">
                     {selectedFire.startDate}
                   </span>
                 </div>
 
-                <div className="p-2.5 bg-[#0A0A0C] rounded-[12px] border border-[#26262B]/60">
-                  <span className="text-[10px] text-[#FC5000] uppercase block mb-0.5">
+                <div className="p-3 bg-[#0D0E10] border border-[#2A2D34]">
+                  <span className="text-[10px] text-[#FF4D1C] uppercase block mb-0.5">
                     Peak Heat Day
                   </span>
-                  <span className="text-[#FC5000] font-bold">
+                  <span className="text-[#FF4D1C] font-bold">
                     {selectedFire.peakDate}
                   </span>
                 </div>
 
-                <div className="p-2.5 bg-[#0A0A0C] rounded-[12px] border border-[#26262B]/60">
-                  <span className="text-[10px] text-[#8A8A93] uppercase block mb-0.5">
+                <div className="p-3 bg-[#0D0E10] border border-[#2A2D34]">
+                  <span className="text-[10px] text-[#9A9CA2] uppercase block mb-0.5">
                     Last Spotted
                   </span>
-                  <span className="text-[#F2EFE9] font-medium">
+                  <span className="text-[#F2F2F0] font-medium">
                     {selectedFire.endDate}
                   </span>
                 </div>
 
-                <div className="p-2.5 bg-[#0A0A0C] rounded-[12px] border border-[#26262B]/60">
-                  <span className="text-[10px] text-[#8A8A93] uppercase block mb-0.5">
+                <div className="p-3 bg-[#0D0E10] border border-[#2A2D34]">
+                  <span className="text-[10px] text-[#9A9CA2] uppercase block mb-0.5">
                     GPS Location
                   </span>
-                  <span className="text-[#F2EFE9] font-medium">
+                  <span className="text-[#F2F2F0] font-medium">
                     {parsedSelected.coords || 'Satellite grid'}
                   </span>
                 </div>
               </div>
 
-              {/* Duration + Satellites Row */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-dotted border-[#26262B] text-[11px]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#2A2D34] text-[11px]">
                 {selectedFire.durationDays !== undefined && (
-                  <span className="font-sans text-[#9A8F85]">
+                  <span className="font-sans text-[#9A9CA2]">
                     Burned for{' '}
-                    <strong className="text-[#F2EFE9] font-mono-numbers">
+                    <strong className="text-[#F2F2F0] font-mono-numbers">
                       {selectedFire.durationDays} days
                     </strong>
                   </span>
@@ -334,7 +334,7 @@ export function CaliforniaSection({
                   {selectedFire.satellites.map((sat) => (
                     <span
                       key={sat}
-                      className="px-2 py-0.5 rounded-full text-[10px] font-mono-numbers bg-[#0A0A0C] text-[#3FD0C9] border border-[#26262B]"
+                      className="px-2 py-0.5 text-[10px] font-mono-numbers bg-[#0D0E10] text-[#E5A93C] border border-[#2A2D34]"
                     >
                       {sat}
                     </span>
@@ -345,10 +345,10 @@ export function CaliforniaSection({
           )}
 
           {/* Scrollable List of Top Fires */}
-          <div className="bg-[#131316] p-4 sm:p-5 rounded-[24px] border border-dotted border-[#26262B]">
-            <div className="pb-2.5 mb-2.5 border-b border-dotted border-[#26262B] flex items-center justify-between text-[11px] font-mono-numbers uppercase text-[#8A8A93]">
+          <div className="bg-[#181A1E] p-5 border border-[#2A2D34]">
+            <div className="pb-2.5 mb-2.5 border-b border-[#2A2D34] flex items-center justify-between text-[11px] font-mono-numbers uppercase text-[#9A9CA2]">
               <span>Largest Tracked Fires ({fires.length})</span>
-              <span className="text-[10px] text-[#9A8F85] normal-case font-sans">
+              <span className="text-[10px] text-[#9A9CA2] normal-case font-sans">
                 Tap to highlight on calendar
               </span>
             </div>
@@ -361,22 +361,22 @@ export function CaliforniaSection({
                   <button
                     key={fire.id}
                     onClick={() => handleSelectFire(fire)}
-                    className={`w-full text-left px-3 py-2.5 rounded-[12px] transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                    className={`w-full text-left px-3 py-2.5 transition-colors cursor-pointer flex items-center justify-between gap-2 border ${
                       isSelected
-                        ? 'bg-[#0A0A0C] border border-[#FC5000]'
-                        : 'bg-[#18181D] hover:bg-[#1E1E24] border border-transparent'
+                        ? 'bg-[#0D0E10] border-[#FF4D1C]'
+                        : 'bg-[#0D0E10]/50 hover:bg-[#0D0E10] border-[#2A2D34]'
                     }`}
                   >
                     <div className="min-w-0">
-                      <div className="font-sans font-medium text-[13px] text-[#F2EFE9] truncate">
+                      <div className="font-sans font-medium text-[13px] text-[#F2F2F0] truncate">
                         {parsed.title}
                       </div>
-                      <div className="text-[11px] font-mono-numbers text-[#8A8A93] truncate">
+                      <div className="text-[11px] font-mono-numbers text-[#9A9CA2] truncate">
                         {parsed.coords}
                         {fire.durationDays ? ` · ${fire.durationDays}d` : ''}
                       </div>
                     </div>
-                    <span className="font-mono-numbers text-[12px] font-bold text-[#FC5000] flex-shrink-0">
+                    <span className="font-mono-numbers text-[12px] font-bold text-[#FF4D1C] flex-shrink-0">
                       {fire.year}
                     </span>
                   </button>
